@@ -1,0 +1,23 @@
+# Rust
+/src-tauri/target
+/target
+**/*.rs.bk
+*.snn
+!trained_brains/fly_brain_1m_80pct.snn
+
+# Node & Frontend
+/node_modules
+/dist
+
+# IDE & OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.workbuddy-ai/
+*.log
+graphify-out/
+*.exe
+!src-tauri/bin/stockfish.exe
+*.pdb
+backups/

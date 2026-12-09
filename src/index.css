@@ -1,0 +1,253 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+
+  /* Modern Matte Obsidian Luma Layers */
+  --surface-canvas: #0c0e13;
+  --surface-well: #0f1218;
+  --surface-1: #13161e;
+  --surface-2: #1a1e28;
+  --surface-3: #222734;
+  --surface-4: #2a3040;
+
+  /* Verified WCAG AA+ Text Ramp */
+  --text-primary: #f1f3f8;
+  --text-secondary: #bcc4d4;
+  --text-muted: #929cb0;
+  --text-disabled: rgba(241, 243, 248, 0.38);
+
+  /* Semantic Filled Tonal Tokens */
+  --tonal-emerald-bg: rgba(52, 211, 153, 0.14);
+  --tonal-emerald-bg-hover: rgba(52, 211, 153, 0.22);
+  --tonal-emerald-fg: #6ee7b7;
+
+  --tonal-cyan-bg: rgba(56, 189, 248, 0.14);
+  --tonal-cyan-bg-hover: rgba(56, 189, 248, 0.22);
+  --tonal-cyan-fg: #7dd3fc;
+
+  --tonal-violet-bg: rgba(167, 139, 250, 0.15);
+  --tonal-violet-bg-hover: rgba(167, 139, 250, 0.24);
+  --tonal-violet-fg: #c4b5fd;
+
+  --tonal-amber-bg: rgba(251, 191, 36, 0.14);
+  --tonal-amber-bg-hover: rgba(251, 191, 36, 0.22);
+  --tonal-amber-fg: #fcd34d;
+
+  --tonal-rose-bg: rgba(251, 113, 133, 0.15);
+  --tonal-rose-bg-hover: rgba(251, 113, 133, 0.23);
+  --tonal-rose-fg: #fda4af;
+
+  --tonal-neutral-bg: rgba(255, 255, 255, 0.065);
+  --tonal-neutral-bg-hover: rgba(255, 255, 255, 0.11);
+
+  /* Field Boundary (Strictly for Editable Controls & Focus Rings) */
+  --field-border: rgba(255, 255, 255, 0.13);
+  --field-border-hover: rgba(255, 255, 255, 0.24);
+  --focus-ring: #5eead4;
+
+  /* Motion Physics Tokens */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring-snap: linear(0, 0.03, 0.105, 0.207, 0.32, 0.435, 0.545, 0.644, 0.732, 0.806, 0.867, 0.915, 0.953, 0.981, 1.001, 1.015, 1.023, 1.027, 1.028, 1.028, 1.026, 1.023, 1.02, 1.016, 1.013, 1.01, 1.008, 1.006, 1.004, 1.003, 1);
+}
+
+@layer base {
+  html, body {
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    caret-color: var(--focus-ring);
+  }
+
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(52, 211, 153, 0.28);
+    color: #ffffff;
+  }
+
+  /* Mouse click focus stays clean; keyboard Tab shows high-contrast focus ring */
+  button:focus:not(:focus-visible),
+  a:focus:not(:focus-visible),
+  [role="button"]:focus:not(:focus-visible),
+  [role="tab"]:focus:not(:focus-visible),
+  [role="switch"]:focus:not(:focus-visible),
+  select:focus:not(:focus-visible),
+  input:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  [role="button"]:focus-visible,
+  [role="tab"]:focus-visible,
+  [role="switch"]:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Matte Minimal Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+/* Tabular Numerals for Zero Jitter on Dynamic Telemetry */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Matte Luma Surface Hierarchy (Zero Wireframes, Zero Pseudo-3D) */
+.surface-panel {
+  background-color: var(--surface-1);
+  border: none;
+  border-radius: 16px;
+}
+
+.surface-card {
+  background-color: var(--surface-2);
+  border: none;
+  border-radius: 12px;
+}
+
+.surface-well {
+  background-color: var(--surface-well);
+  border: none;
+  border-radius: 12px;
+}
+
+/* Crisp Interactive Motion Primitive (Fluent / M3 Tonal, Zero transition:all) */
+.ui-control {
+  transform: scale(1);
+  transition-property: transform, background-color, color, filter, opacity, outline-offset, outline-color;
+  transition-duration: 420ms, 150ms, 150ms, 150ms, 150ms, 150ms, 150ms;
+  transition-timing-function: var(--spring-snap), ease-out, ease-out, ease-out, ease-out, ease-out, ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ui-control:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.ui-control:active:not(:disabled) {
+  transform: scale(0.96);
+  filter: brightness(1.16);
+  transition-duration: 45ms, 45ms, 45ms, 45ms, 45ms, 150ms, 150ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.ui-control:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+  filter: none;
+}
+
+/* Editable Inputs / Selects Retain Crisp Boundary & Focus Ring */
+.ui-field {
+  background-color: var(--surface-well);
+  border: 1px solid var(--field-border);
+  color: var(--text-primary);
+  transition-property: border-color, background-color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.ui-field:hover:not(:disabled) {
+  border-color: var(--field-border-hover);
+  background-color: #141822;
+}
+
+.ui-field:focus,
+.ui-field:focus-visible {
+  outline: none;
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.22);
+}
+
+/* Modern Matte Range Slider */
+input[type="range"].ui-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--surface-well);
+  cursor: pointer;
+  transition-property: background-color, box-shadow, outline-color, outline-offset;
+  transition-duration: 150ms;
+}
+
+input[type="range"].ui-range:hover {
+  background: #171c26;
+}
+
+input[type="range"].ui-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #fbbf24;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  transition-property: transform, background-color;
+  transition-duration: 150ms;
+}
+
+input[type="range"].ui-range:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+  background: #fcd34d;
+}
+
+input[type="range"].ui-range:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-control,
+  input[type="range"].ui-range::-webkit-slider-thumb {
+    transition-property: background-color, color, filter, opacity, outline-color, outline-offset;
+    transition-duration: 80ms;
+  }
+  .ui-control:active:not(:disabled),
+  input[type="range"].ui-range:hover::-webkit-slider-thumb {
+    transform: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
