@@ -1,0 +1,69 @@
+[package]
+name = "chess-snn-backend"
+version = "0.1.2"
+license = "MIT"
+description = "ChessSNN Desktop Application with Bio-Spike Connectome Engine"
+authors = ["Ampere"]
+edition = "2021"
+default-run = "chess-snn-backend"
+
+[lib]
+name = "chess_snn_backend_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "chess-snn-backend"
+path = "src/main.rs"
+
+[[bin]]
+name = "train_champion"
+path = "src/bin/train_champion.rs"
+
+[[bin]]
+name = "curriculum_train"
+path = "src/bin/curriculum_train.rs"
+
+[[bin]]
+name = "sf2400_arena"
+path = "src/bin/sf2400_arena.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.0.0", features = [] }
+
+[dependencies]
+tauri = { version = "2.0.0", features = [] }
+tauri-plugin-dialog = "2.0.0"
+tauri-plugin-fs = "2.0.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rayon = "1.10"
+rand = "0.8"
+tokio = { version = "1", features = ["full"] }
+num_cpus = "1.16"
+wgpu = "23"
+bytemuck = { version = "1.25", features = ["derive"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_Security",
+  "Win32_System_JobObjects",
+  "Win32_System_Threading",
+  "Win32_UI_WindowsAndMessaging",
+] }
+webview2-com = "0.38"
+windows-core = "0.61"
+
+# The SNN forward pass touches 65,536 cells per evaluation; unoptimised it is
+# roughly two orders of magnitude slower, which makes the test suite unusable.
+# `--release` is not an option here because `panic = "abort"` below is
+# incompatible with the test harness, so the test profile is optimised directly.
+[profile.test]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
